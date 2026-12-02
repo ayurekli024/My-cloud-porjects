@@ -1,6 +1,6 @@
 import turtle
 t =turtle.Turtle()
-t.shape("turtle")
+t.hideturtle()
 EN,BOY = 450, 300
 t.penup()
 t.goto(-200,-100)
@@ -25,6 +25,13 @@ def star(en:int):
     for i in range(5):
         t.right(144)
         t.forward(en)
+    t.end_fill()
+    t.bk(en)
+    t.fd(en*0.382)
+    t.begin_fill()
+    for i in range(5):
+        t.fd(en*.236)
+        t.right(72)
     t.end_fill()
 def rectangle(en:int,boy:int,renk:str="red"):
     t.color(renk)
