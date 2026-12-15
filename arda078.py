@@ -1,0 +1,11 @@
+from tkinter import *
+windows = Tk()
+windows.title("Arda")
+windows.geometry("300x150")
+lab= Label(windows,text="arda",bg="pink")
+lab.grid(column=0,row=0)
+lab2 = Label(windows,text="yurekli",bg="gray")
+lab2.grid(column=1,row=1,sticky="W",padx=50)
+lab3 = Label(windows,text="yurekli",bg="gray")
+lab3.grid(column=1,row=2,sticky="E",padx=50)
+windows.mainloop()
