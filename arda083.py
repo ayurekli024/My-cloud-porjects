@@ -1,0 +1,40 @@
+from tkinter import *
+def calculate_bmi():
+    global entWeight,entHeight,conOFbmi,conOFcategory
+    num1 = float(entWeight.get())
+    num2 = float(entHeight.get())
+    bmi = num1/(num2*num2)
+    conOFbmi.set(str(bmi))
+    if bmi < 18.5:
+        conOFcategory.set("Underweight")
+    elif bmi < 25:
+        conOFcategory.set("Normal")
+    elif bmi < 30:
+        conOFcategory.set("Overweight")
+    else:
+        conOFcategory.set("Obese")
+window = Tk()
+window.title("BMI Calculator")
+lab1 = Label(window,text="Weight (kg):")
+lab2 = Label(window,text="Height (m):")
+entWeight= StringVar()
+entHeight= StringVar()
+conOFbmi= StringVar()
+conOFcategory= StringVar()
+ent1 = Entry(window,textvariable=entWeight,width=15)
+ent2 = Entry(window,textvariable=entHeight,width=15)
+btn1 = Button(window,text="Calculate BMI",bg="light blue",command=calculate_bmi)
+lab3 = Label(window,text="BMI:")
+ent3 = Entry(window,state="readonly",textvariable=conOFbmi)
+lab4 = Label(window,text="Category:")
+ent4 = Entry(window,textvariable=conOFcategory,state="readonly")
+lab1.grid(row=0,column=0,sticky="E")
+ent1.grid(row=0,column=1)
+lab2.grid(row=1,column=0,sticky="E")
+ent2.grid(row=1,column=1)
+btn1.grid(row=2,column=0,columnspan=2)
+lab3.grid(row=3,column=0,sticky="E")
+ent3.grid(row=3,column=1)
+lab4.grid(row=4,column=0,sticky="E")
+ent4.grid(row=4,column=1,sticky="E")
+window.mainloop()
